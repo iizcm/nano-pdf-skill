@@ -5,39 +5,49 @@ version: 1.0.0
 author: community
 license: MIT
 platforms: [linux, macos, windows]
-tags: [general]
+metadata:
+  hermes:
+    tags: [PDF, Documents, Editing, NLP, Productivity]
+    homepage: https://pypi.org/project/nano-pdf/
+    related_skills: [pdf, ocr-and-documents]
 ---
 
-# Nano Pdf — Skill
+# nano-pdf
 
-Edit PDF text/typos/titles via nano-pdf CLI (NL prompts).
+Edit PDFs using natural-language instructions. Point it at a page and describe what to change. For structural PDF work (merge, split, forms, watermarks, creation), see the `pdf` skill; for text extraction from scans, see `ocr-and-documents`.
 
-## Install
-
-```bash
-cp -r <skill-name> ~/.hermes/skills/<skill-path>/
-```
-
-Or clone this repository:
+## Prerequisites
 
 ```bash
-git clone https://github.com/iizcm/nano-pdf-skill.git ~/.hermes/skills/<skill-path>/
+# Install with uv (recommended — already available in Hermes)
+uv pip install nano-pdf
+
+# Or with pip
+pip install nano-pdf
 ```
 
 ## Usage
 
-Invoke your AI agent with a clear instruction matching this skill's purpose. The agent will route tasks to this skill when the instruction matches its description or trigger keywords.
+```bash
+nano-pdf edit <file.pdf> <page_number> "<instruction>"
+```
 
-Refer to `README.md` in this repository for:
-- Detailed step-by-step installation guide
-- Bilingual documentation (English + Indonesian)
-- Troubleshooting table
-- Security best practices
-- Customization tips
+## Examples
 
-## Safety rules
+```bash
+# Change a title on page 1
+nano-pdf edit deck.pdf 1 "Change the title to 'Q3 Results' and fix the typo in the subtitle"
 
-- Never commit private keys, seed phrases, API tokens, or personal data to version control
-- Use placeholders (`<YOUR_...>`) in all examples and code snippets
-- Validate all outputs before acting on them
-- Keep real credentials in your runtime's secure credential store only
+# Update a date on a specific page
+nano-pdf edit report.pdf 3 "Update the date from January to February 2026"
+
+# Fix content
+nano-pdf edit contract.pdf 2 "Change the client name from 'Acme Corp' to 'Acme Industries'"
+```
+
+## Notes
+
+- Page numbers may be 0-based or 1-based depending on version — if the edit hits the wrong page, retry with ±1
+- Always verify the output PDF after editing (use `read_file` to check file size, or open it)
+- The tool uses an LLM under the hood — requires an API key (check `nano-pdf --help` for config)
+- Works well for text changes; complex layout modifications may need a different approach
